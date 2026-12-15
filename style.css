@@ -1,0 +1,1386 @@
+/* ==========================================================================
+   DESIGN SYSTEM: Retro Pixel-Art & Y2K Gaming Portfolio
+   Single Source of Truth — Strictly Zero-Blur Pixel Shadows
+   ========================================================================== */
+
+:root {
+  /* Background & Surface Colors */
+  --bg-void-black: #050508;
+  --bg-grid-dot: #1A1A2E;
+  --bg-star-dot: #22223B;
+  --surface-window-pink: #F7A8D8;
+  --surface-window-header: #FF69B4;
+  --surface-badge-yellow: #F9F871;
+
+  /* Brand & Accent Colors */
+  --accent-neon-green: #39FF14;
+  --accent-neon-green-alt: #10E86B;
+  --accent-mint-green: #98FF98;
+  --accent-lime-green: #7CFC00;
+  --accent-dark-green: #006400;
+  --accent-hot-pink: #FF1493;
+  --accent-hot-pink-alt: #F20089;
+  --accent-indigo-marquee: #4B56D2;
+  --accent-star-yellow: #FFD700;
+  --accent-sky-blue: #5CE1E6;
+
+  /* Text & Border Colors */
+  --text-primary-light: #FFFFFF;
+  --text-dark-ink: #121212;
+  --border-pixel-dark: #000000;
+  --border-pixel-highlight: #FFC4E8;
+
+  /* Typography */
+  --font-display: 'Press Start 2P', monospace;
+  --font-body: 'Silkscreen', 'VT323', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.retro-body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-primary-light);
+  background-color: var(--bg-void-black);
+  background-image: radial-gradient(var(--bg-star-dot) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  image-rendering: pixelated;
+}
+
+a {
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Global Pixel Sky Decor & 16-bit Animations
+   ========================================================================== */
+
+.pixel-sky-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.pixel-cloud {
+  position: absolute;
+  opacity: 0.85;
+}
+
+.pixel-cloud-left {
+  top: 84px;
+  left: 24px;
+}
+
+.pixel-cloud-right {
+  top: 132px;
+  right: 24px;
+}
+
+@keyframes pixel-float {
+  0% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+.float-pixel {
+  animation: pixel-float 2.4s steps(4) infinite;
+}
+
+.float-pixel-delayed {
+  animation: pixel-float 2.8s steps(4) 0.7s infinite;
+}
+
+/* ==========================================================================
+   Top HUD Bar
+   ========================================================================== */
+
+.hud-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  position: relative;
+  z-index: 5;
+  border-bottom: 2px solid var(--bg-grid-dot);
+  background-color: rgba(5, 5, 8, 0.85);
+}
+
+.hud-xp-text {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--accent-mint-green);
+  text-shadow: 2px 2px 0px var(--accent-dark-green);
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-hp-track {
+  width: 120px;
+  height: 16px;
+  padding: 2px;
+  background-color: var(--bg-grid-dot);
+  border: 2px solid var(--text-primary-light);
+  box-shadow: 2px 2px 0px var(--border-pixel-dark);
+}
+
+.hud-hp-fill {
+  width: 88%;
+  height: 100%;
+  background-color: var(--accent-neon-green-alt);
+}
+
+.hud-player-text {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--text-primary-light);
+}
+
+/* ==========================================================================
+   Section 1: Hero Screen (Title Screen)
+   ========================================================================== */
+
+.hero-stage {
+  padding-top: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-screen-frame {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 28px;
+  text-align: center;
+  border: 3px solid var(--accent-neon-green-alt);
+  border-radius: 16px;
+  background-color: rgba(0, 0, 0, 0.6);
+  box-shadow: 6px 6px 0px var(--border-pixel-dark);
+}
+
+.hero-year {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--accent-mint-green);
+  text-shadow: 4px 4px 0px var(--accent-dark-green);
+}
+
+.hero-main-title {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1.15;
+  color: var(--accent-hot-pink);
+  text-shadow: 4px 4px 0px var(--accent-sky-blue);
+  word-break: break-word;
+}
+
+.hero-identity-box {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  padding: 18px 20px;
+  background-color: rgba(26, 26, 46, 0.85);
+  border: 2px solid var(--border-pixel-dark);
+  box-shadow: 4px 4px 0px var(--border-pixel-dark);
+}
+
+.pixel-pill {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--text-dark-ink);
+  background-color: var(--surface-badge-yellow);
+  border: 2px solid var(--border-pixel-dark);
+}
+
+.hero-owner-name {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 2.2vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--accent-lime-green);
+  text-shadow: 2px 2px 0px var(--border-pixel-dark);
+}
+
+.hero-bio {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary-light);
+}
+
+.hero-actions {
+  margin: 24px 0 20px;
+}
+
+/* Primary CTA Button (START) */
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 36px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--bg-void-black);
+  background-color: var(--accent-neon-green-alt);
+  border: 3px solid var(--text-primary-light);
+  outline: 3px solid var(--border-pixel-dark);
+  box-shadow: 4px 4px 0px var(--border-pixel-dark);
+  cursor: pointer;
+  transition: transform 0.1s steps(2), background-color 0.1s steps(2);
+}
+
+.btn-start:hover {
+  transform: scale(1.05);
+  background-color: var(--accent-neon-green);
+}
+
+.btn-start:active {
+  transform: translate(2px, 2px);
+}
+
+.btn-start-full {
+  width: 100%;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--text-dark-ink);
+  border: 2px solid var(--border-pixel-dark);
+  box-shadow: 4px 4px 0px var(--border-pixel-dark);
+  cursor: pointer;
+  transition: transform 0.1s steps(2);
+}
+
+.btn-pixel:hover {
+  transform: translateY(-2px);
+}
+
+.btn-pixel:active {
+  transform: translate(2px, 2px);
+}
+
+.btn-pixel-sky {
+  background-color: var(--accent-sky-blue);
+}
+
+.btn-pixel-pink {
+  background-color: var(--surface-window-pink);
+}
+
+.btn-pixel-yellow {
+  background-color: var(--surface-badge-yellow);
+}
+
+.btn-pixel-danger {
+  background-color: var(--accent-hot-pink);
+  color: var(--text-primary-light);
+}
+
+/* Ground / Floor Layer (Hero) */
+.hero-ground-layer {
+  margin-top: 28px;
+}
+
+.hero-ground-sprites {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 84px;
+}
+
+.ground-left-group,
+.ground-right-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.pixel-brick-floor {
+  height: 28px;
+  width: 100%;
+  border-top: 3px solid var(--border-pixel-dark);
+  border-bottom: 3px solid var(--border-pixel-dark);
+  background-color: var(--accent-indigo-marquee);
+  background-image:
+    linear-gradient(90deg, var(--bg-grid-dot) 2px, transparent 2px),
+    linear-gradient(180deg, var(--accent-sky-blue) 4px, transparent 4px);
+  background-size: 32px 14px;
+}
+
+/* ==========================================================================
+   Section Divider: Marquee Ticker
+   ========================================================================== */
+
+.marquee-divider {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--accent-indigo-marquee);
+  padding: 10px 0;
+  border-top: 3px solid var(--border-pixel-dark);
+  border-bottom: 3px solid var(--border-pixel-dark);
+  position: relative;
+  z-index: 3;
+}
+
+.marquee-inline {
+  margin: 20px 0 28px;
+  border-left: 3px solid var(--border-pixel-dark);
+  border-right: 3px solid var(--border-pixel-dark);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 18s linear infinite;
+}
+
+.marquee-track span {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--accent-star-yellow);
+  white-space: nowrap;
+  padding-right: 32px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Level Sections (Level 01 & Level 02)
+   ========================================================================== */
+
+.level-section {
+  padding: 48px 0 0;
+  position: relative;
+  z-index: 2;
+}
+
+.level-header {
+  margin-bottom: 28px;
+}
+
+.level-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--surface-window-header);
+  text-shadow: 3px 3px 0px var(--border-pixel-dark);
+}
+
+.level-subtitle {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--text-primary-light);
+}
+
+.level-player-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--accent-lime-green);
+}
+
+.section-subtitle-dark {
+  margin: 8px 0 0;
+  color: var(--text-primary-light);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Retro OS Window Component (Dialog Box)
+   ========================================================================== */
+
+.retro-window {
+  background-color: var(--surface-window-pink);
+  border: 2px solid var(--border-pixel-dark);
+  box-shadow: 4px 4px 0px var(--border-pixel-dark);
+  color: var(--text-dark-ink);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+
+.retro-window:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0px var(--border-pixel-dark);
+}
+
+.retro-window.is-nds-focused {
+  outline: 3px solid var(--accent-neon-green);
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0px var(--border-pixel-dark);
+}
+
+.retro-window-titlebar {
+  height: 24px;
+  padding: 0 6px;
+  background-color: var(--surface-window-header);
+  border-bottom: 2px solid var(--border-pixel-dark);
+  box-shadow: inset 0 2px 0px var(--border-pixel-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.retro-window-title {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  color: var(--text-dark-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.retro-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.win-ctrl-btn {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-window-pink);
+  border: 1.5px solid var(--border-pixel-dark);
+  box-shadow: inset 1px 1px 0px var(--border-pixel-highlight);
+}
+
+.win-ctrl-close {
+  cursor: pointer;
+}
+
+.win-ctrl-close:hover {
+  background-color: var(--surface-badge-yellow);
+}
+
+.retro-window-body-wrap {
+  display: flex;
+  align-items: stretch;
+}
+
+.retro-window-body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-dark-ink);
+  box-shadow: inset 2px 2px 0px var(--border-pixel-highlight);
+}
+
+.retro-window-body p {
+  margin: 10px 0 0;
+}
+
+.retro-fake-scrollbar {
+  width: 16px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--border-pixel-highlight);
+  border-left: 2px solid var(--border-pixel-dark);
+  padding: 2px 0;
+  user-select: none;
+}
+
+.scroll-arrow {
+  font-size: 0.55rem;
+  line-height: 1;
+  color: var(--text-dark-ink);
+}
+
+.scroll-thumb {
+  width: 10px;
+  height: 28px;
+  background-color: var(--surface-window-header);
+  border: 1.5px solid var(--border-pixel-dark);
+}
+
+.window-label-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-dark-ink);
+  background-color: var(--surface-badge-yellow);
+  border: 1.5px solid var(--border-pixel-dark);
+}
+
+.retro-stat-list,
+.retro-bullet-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+}
+
+.retro-stat-list li,
+.retro-bullet-list li {
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   Level 01 Hub: Pink Nintendo DS + Connected Floating Windows
+   ========================================================================== */
+
+.level-hub-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 24px;
+  align-items: center;
+  padding-bottom: 40px;
+}
+
+/* Garis Hub Putus-Putus Putih */
+.hub-connector-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.connector-line {
+  position: absolute;
+  border-top: 2px dashed var(--text-primary-light);
+}
+
+.connector-tl {
+  top: 24%;
+  left: 52%;
+  width: 18%;
+}
+
+.connector-tr {
+  top: 46%;
+  left: 16%;
+  width: 24%;
+  transform: rotate(-28deg);
+}
+
+.connector-bl {
+  top: 48%;
+  left: 50%;
+  height: 14%;
+  width: 0;
+  border-top: none;
+  border-left: 2px dashed var(--text-primary-light);
+}
+
+.connector-br {
+  top: 46%;
+  right: 16%;
+  width: 24%;
+  transform: rotate(28deg);
+}
+
+/* Pink Nintendo DS Handheld Console */
+.nds-console {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  background-color: var(--accent-hot-pink-alt);
+  border: 3px solid var(--border-pixel-dark);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 6px 6px 0px var(--border-pixel-dark);
+}
+
+.nds-hinge-lights {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.nds-led {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--border-pixel-dark);
+}
+
+.nds-led-green {
+  background-color: var(--accent-neon-green);
+}
+
+.nds-led-pink {
+  background-color: var(--surface-badge-yellow);
+}
+
+.nds-top-shell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background-color: var(--accent-hot-pink);
+  border: 2px solid var(--border-pixel-dark);
+  border-radius: 8px;
+}
+
+.nds-speaker-dots {
+  display: grid;
+  grid-template-columns: repeat(2, 4px);
+  gap: 4px;
+}
+
+.nds-speaker-dots span {
+  width: 4px;
+  height: 4px;
+  background-color: var(--border-pixel-dark);
+}
+
+.nds-screen {
+  flex: 1;
+  background-color: var(--bg-grid-dot);
+  border: 3px solid var(--border-pixel-dark);
+  padding: 8px;
+}
+
+.nds-top-screen {
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.nds-avatar-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.nds-status-readout {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  color: var(--accent-neon-green);
+}
+
+.nds-hinge {
+  height: 14px;
+  margin: 6px 0;
+  background-color: var(--surface-window-header);
+  border: 2px solid var(--border-pixel-dark);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nds-hinge-bar {
+  width: 60%;
+  height: 4px;
+  background-color: var(--border-pixel-dark);
+}
+
+.nds-bottom-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  background-color: var(--accent-hot-pink);
+  border: 2px solid var(--border-pixel-dark);
+  border-radius: 8px;
+}
+
+.nds-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 18px);
+  grid-template-rows: repeat(3, 18px);
+}
+
+.dpad-btn,
+.dpad-center {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  font-size: 0.55rem;
+  line-height: 1;
+  background-color: var(--bg-grid-dot);
+  color: var(--text-primary-light);
+  border: 1.5px solid var(--border-pixel-dark);
+}
+
+.dpad-btn {
+  cursor: pointer;
+}
+
+.dpad-btn:hover {
+  background-color: var(--accent-sky-blue);
+  color: var(--text-dark-ink);
+}
+
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-center { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 3; }
+
+.nds-touch-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+}
+
+.nds-touch-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+
+.nds-touch-grid span {
+  height: 12px;
+  background-color: var(--accent-indigo-marquee);
+  border: 1px solid var(--border-pixel-dark);
+}
+
+.nds-touch-label {
+  font-family: var(--font-display);
+  font-size: 0.45rem;
+  color: var(--accent-star-yellow);
+  text-align: center;
+}
+
+.nds-ab-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ab-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  color: var(--text-dark-ink);
+  background-color: var(--surface-badge-yellow);
+  border: 2px solid var(--border-pixel-dark);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ab-btn:hover {
+  background-color: var(--accent-neon-green);
+}
+
+/* Wrapper windows hub agar tetap bekerja dengan id="focus-grid" */
+.hub-windows-grid {
+  display: contents;
+}
+
+.hub-window {
+  position: relative;
+  z-index: 2;
+}
+
+.hub-pos-tr {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.hub-pos-bl {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.hub-pos-bc {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.hub-pos-br {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* Tool / Weapon Icon Badges */
+.weapons-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.weapon-badge {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--text-dark-ink);
+  color: var(--accent-neon-green);
+  border: 2px solid var(--border-pixel-dark);
+  border-radius: 10px;
+  box-shadow: 0 3px 0px var(--border-pixel-dark);
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+}
+
+.weapon-badge:nth-child(2) { color: var(--accent-sky-blue); }
+.weapon-badge:nth-child(3) { color: var(--accent-star-yellow); }
+.weapon-badge:nth-child(4) { color: var(--text-primary-light); }
+.weapon-badge:nth-child(5) { color: var(--accent-neon-green-alt); }
+.weapon-badge:nth-child(6) { color: var(--accent-hot-pink); }
+
+/* Bottom Dungeon Floor */
+.dungeon-floor-layer {
+  margin-top: 24px;
+}
+
+.dungeon-sprites {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.dungeon-collectibles {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pixel-grass-floor {
+  height: 28px;
+  width: 100%;
+  border-top: 3px solid var(--border-pixel-dark);
+  border-bottom: 3px solid var(--border-pixel-dark);
+  background-color: var(--accent-dark-green);
+  background-image: linear-gradient(180deg, var(--accent-neon-green-alt) 8px, var(--accent-dark-green) 8px);
+}
+
+/* ==========================================================================
+   Level 02: Dynamic Portfolio Grid (Retro OS Window Cards)
+   ========================================================================== */
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding-bottom: 48px;
+}
+
+.status-text-light {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--accent-sky-blue);
+}
+
+.status-text-dark {
+  margin: 12px 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-dark-ink);
+}
+
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.portfolio-card:focus-visible {
+  outline: 3px solid var(--accent-neon-green);
+}
+
+.portfolio-card-img-frame {
+  border: 2px solid var(--border-pixel-dark);
+  background-color: var(--bg-void-black);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.portfolio-card-img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.portfolio-card-title {
+  margin: 10px 0 6px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-dark-ink);
+}
+
+.portfolio-card-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-dark-ink);
+}
+
+/* ==========================================================================
+   Section 4: Closing & Footer
+   ========================================================================== */
+
+.closing-stage {
+  padding: 20px 0 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.closing-window {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.closing-body {
+  text-align: center;
+  padding: 22px 18px;
+}
+
+.motto-quote {
+  margin: 14px auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--text-dark-ink);
+}
+
+.footer-retro {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-grid-dot);
+  border-top: 3px solid var(--border-pixel-dark);
+  padding: 18px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-inner p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  line-height: 1.5;
+  color: var(--text-primary-light);
+}
+
+/* ==========================================================================
+   Modal Detail Karya (Retro OS Dialog)
+   ========================================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(5, 5, 8, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-retro-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-retro-dialog:hover {
+  transform: none;
+  box-shadow: 4px 4px 0px var(--border-pixel-dark);
+}
+
+.modal-retro-dialog .retro-window-body-wrap {
+  overflow-y: auto;
+}
+
+.modal-retro-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-image {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border: 2px solid var(--border-pixel-dark);
+  background-color: var(--bg-void-black);
+}
+
+.modal-title {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text-dark-ink);
+}
+
+.modal-content {
+  font-size: 0.88rem;
+  color: var(--text-dark-ink);
+  white-space: pre-line;
+}
+
+/* ==========================================================================
+   Admin Login & Mini CMS Dashboard (admin.html)
+   ========================================================================== */
+
+.admin-main-wrap {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.login-section {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-window {
+  width: 100%;
+  max-width: 480px;
+}
+
+.login-window:hover {
+  transform: none;
+  box-shadow: 4px 4px 0px var(--border-pixel-dark);
+}
+
+.login-pixel-title {
+  margin: 12px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--accent-hot-pink);
+  text-shadow: 2px 2px 0px var(--border-pixel-dark);
+}
+
+.login-subtitle {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: var(--text-dark-ink);
+}
+
+.helper-note {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: var(--text-dark-ink);
+  background-color: var(--border-pixel-highlight);
+  border: 2px dashed var(--border-pixel-dark);
+}
+
+.login-footer-link {
+  margin-top: 16px;
+}
+
+.admin-header-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background-color: rgba(0, 0, 0, 0.65);
+  border: 3px solid var(--accent-neon-green-alt);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0px var(--border-pixel-dark);
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cms-window {
+  margin-bottom: 28px;
+}
+
+.cms-window:hover {
+  transform: none;
+  box-shadow: 4px 4px 0px var(--border-pixel-dark);
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--text-dark-ink);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-dark-ink);
+  background-color: var(--text-primary-light);
+  border: 2px solid var(--border-pixel-dark);
+  box-shadow: inset 2px 2px 0px var(--border-pixel-highlight);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--accent-indigo-marquee);
+}
+
+.form-message {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.form-message.is-error {
+  color: var(--border-pixel-dark);
+  background-color: var(--accent-hot-pink);
+  padding: 8px 10px;
+  border: 2px solid var(--border-pixel-dark);
+}
+
+.form-message.is-success {
+  color: var(--text-dark-ink);
+  background-color: var(--accent-neon-green);
+  padding: 8px 10px;
+  border: 2px solid var(--border-pixel-dark);
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.admin-list-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  background-color: var(--border-pixel-highlight);
+  border: 2px solid var(--border-pixel-dark);
+  box-shadow: 3px 3px 0px var(--border-pixel-dark);
+}
+
+.admin-list-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.admin-list-info h3 {
+  margin: 8px 0 4px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-dark-ink);
+}
+
+.admin-list-info p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-dark-ink);
+}
+
+.admin-floor {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile < 768px Checklist)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hub-connector-lines {
+    display: none;
+  }
+
+  .level-hub-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .nds-console {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .hub-pos-tr,
+  .hub-pos-bl,
+  .hub-pos-bc,
+  .hub-pos-br {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .pixel-cloud {
+    display: none;
+  }
+
+  .hud-bar {
+    padding: 12px 16px;
+  }
+
+  .hero-screen-frame {
+    padding: 24px 16px;
+  }
+
+  /* Single-column vertical layout with Nintendo DS on top before cards */
+  .level-hub-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .nds-console {
+    order: 1;
+    max-width: 340px;
+  }
+
+  .hub-windows-grid {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .grid-3,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dungeon-sprites {
+    justify-content: space-between;
+  }
+
+  .castle-door {
+    width: 48px;
+    height: 54px;
+  }
+}
